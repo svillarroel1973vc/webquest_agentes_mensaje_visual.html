@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebQuest: Agentes del Mensaje Visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+    --primary: #0f172a;
+    --secondary: #1e293b;
+    --accent: #38bdf8;
+    --accent2: #a855f7;
+    --accent3: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --card-bg: rgba(30, 41, 59, 0.8);
+    --glass: rgba(255, 255, 255, 0.05);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--primary);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+.bg-animation {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    background: 
+        radial-gradient(ellipse at 20% 50%, rgba(56,189,248,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(168,85,247,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(245,158,11,0.06) 0%, transparent 50%);
+}
+.nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    padding: 1rem 2rem;
+    background: rgba(15,23,42,0.9);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.nav-links {
+    display: flex;
+    gap: 0.3rem;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent);
+    background: rgba(56,189,248,0.1);
+    border-color: rgba(56,189,248,0.3);
+}
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+}
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(168,85,247,0.15));
+    border: 1px solid rgba(56,189,248,0.3);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.3); }
+    50% { box-shadow: 0 0 20px 5px rgba(56,189,248,0.1); }
+}
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--text), var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--text-muted);
+    max-width: 700px;
+    margin-bottom: 3rem;
+}
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.btn {
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+}
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    box-shadow: 0 10px 30px rgba(56,189,248,0.3);
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(56,189,248,0.4);
+}
+.btn-secondary {
+    background: var(--glass);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-3px);
+}
+.hero-info {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.hero-info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+.hero-info-item i { color: var(--accent3); }
+section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+.section-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+}
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+}
+.section-desc {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+.card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+}
+.card:hover {
+    border-color: rgba(56,189,248,0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.card-icon {
+    width: 60px; height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.card-icon.blue { background: rgba(56,189,248,0.15); color: var(--accent); }
+.card-icon.purple { background: rgba(168,85,247,0.15); color: var(--accent2); }
+.card-icon.orange { background: rgba(245,158,11,0.15); color: var(--accent3); }
+.card-icon.green { background: rgba(16,185,129,0.15); color: var(--success); }
+.card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; }
+.card p { color: var(--text-muted); font-size: 0.95rem; }
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+.alert {
+    background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(245,158,11,0.1));
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+}
+.alert::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--danger), var(--accent3));
+}
+.alert-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--danger);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.quote {
+    font-size: 1.3rem;
+    font-style: italic;
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin: 3rem 0;
+    position: relative;
+}
+.quote::before {
+    content: '"';
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    color: var(--accent);
+    opacity: 0.3;
+    position: absolute;
+    top: 0; left: 2rem;
+}
+.table-container {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+    margin: 2rem 0;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+th {
+    background: rgba(56,189,248,0.1);
+    color: var(--accent);
+    font-weight: 600;
+    text-align: left;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    color: var(--text-muted);
+}
+tr:hover td {
+    background: rgba(255,255,255,0.02);
+    color: var(--text);
+}
+.mission-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    margin-bottom: 2rem;
+}
+.mission-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+.mission-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border-color: rgba(56,189,248,0.2);
+}
+.mission-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(56,189,248,0.2);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+}
+.mission-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: rgba(56,189,248,0.1);
+    color: var(--accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.mission-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    padding-right: 3rem;
+}
+.mission-card ul {
+    list-style: none;
+    margin: 1rem 0;
+}
+.mission-card ul li {
+    padding: 0.4rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+.mission-card ul li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+.mission-deliverable {
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+.mission-deliverable strong { color: var(--success); }
+.resource-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+    margin-bottom: 0.8rem;
+}
+.resource-link:hover {
+    background: rgba(56,189,248,0.1);
+    border-color: rgba(56,189,248,0.3);
+    transform: translateX(5px);
+}
+.resource-link i {
+    font-size: 1.3rem;
+    color: var(--accent);
+    width: 30px;
+    text-align: center;
+}
+.resource-link .resource-info { flex: 1; }
+.resource-link .resource-title { font-weight: 600; font-size: 0.95rem; }
+.resource-link .resource-desc { font-size: 0.8rem; color: var(--text-muted); }
+.rubric-cell {
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 0.3rem 0;
+}
+.rubric-excellent { background: rgba(16,185,129,0.1); border-left: 3px solid var(--success); }
+.rubric-good { background: rgba(56,189,248,0.1); border-left: 3px solid var(--accent); }
+.rubric-basic { background: rgba(245,158,11,0.1); border-left: 3px solid var(--accent3); }
+.rubric-insufficient { background: rgba(239,68,68,0.1); border-left: 3px solid var(--danger); }
+.rubric-score {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+.rubric-excellent .rubric-score { color: var(--success); }
+.rubric-good .rubric-score { color: var(--accent); }
+.rubric-basic .rubric-score { color: var(--accent3); }
+.rubric-insufficient .rubric-score { color: var(--danger); }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.form-group textarea,
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 1rem;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    resize: vertical;
+    transition: all 0.3s;
+}
+.form-group textarea:focus,
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.1);
+}
+footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    background: rgba(15,23,42,0.5);
+}
+footer .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+footer p { color: var(--text-muted); font-size: 0.9rem; }
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (max-width: 768px) {
+    .nav {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    .nav-links { gap: 0.2rem; }
+    .nav-links a { font-size: 0.75rem; padding: 0.3rem 0.5rem; }
+    section { padding: 3rem 1rem; }
+    .hero { padding-top: 10rem; }
+    .mission-number { font-size: 2rem; }
+}
+.progress-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    z-index: 1001;
+    background: transparent;
+}
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width 0.1s;
+}
+.checklist { list-style: none; }
+.checklist li {
+    padding: 0.8rem 0;
+    padding-left: 2rem;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.checklist li::before {
+    content: '[ ]';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+}
+.timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+}
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem;
+    top: 0.5rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--primary);
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.badge-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--glass);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s;
+}
+.badge-item:hover {
+    transform: scale(1.05);
+    border-color: rgba(56,189,248,0.3);
+}
+.badge-emoji {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+.badge-name { font-weight: 600; font-size: 0.9rem; }
+.badge-mission { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem; }
+</style>
+</head>
+<body>
+<div class="bg-animation"></div>
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<nav class="nav">
+    <div class="nav-logo">
+        <i class="fas fa-eye"></i>
+        AGENTES DEL MENSAJE VISUAL
+    </div>
+    <ul class="nav-links">
+        <li><a href="#introduccion" class="active">Inicio</a></li>
+        <li><a href="#tarea">Tarea</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#evaluacion">Evaluacion</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="introduccion">
+    <div class="hero-badge">
+        <i class="fas fa-shield-halved"></i>
+        WEBQUEST OFICIAL - EDUCACION PLASTICA 2 ESO
+    </div>
+    <h1>AGENTES DEL<br>MENSAJE VISUAL</h1>
+    <p class="hero-subtitle">Descifrando el poder oculto de las imagenes. Aceptas la mision de convertirte en un agente especial del lenguaje visual?</p>
+    <div class="hero-cta">
+        <a href="#tarea" class="btn btn-primary">
+            <i class="fas fa-rocket"></i>
+            ACEPTAR MISION
+        </a>
+        <a href="#proceso" class="btn btn-secondary">
+            <i class="fas fa-map"></i>
+            VER MAPA DE MISIONES
+        </a>
+    </div>
+    <div class="hero-info">
+        <div class="hero-info-item"><i class="fas fa-clock"></i><span>8 Sesiones</span></div>
+        <div class="hero-info-item"><i class="fas fa-users"></i><span>Trabajo en Equipo</span></div>
+        <div class="hero-info-item"><i class="fas fa-gamepad"></i><span>Gamificacion</span></div>
+        <div class="hero-info-item"><i class="fas fa-star"></i><span>8 Insignias</span></div>
+    </div>
+</section>
+
+<section id="intro" class="fade-in">
+    <div class="section-header">
+        <div class="section-number">01 / Introduccion</div>
+        <h2 class="section-title">Y si las imagenes controlaran el mundo?</h2>
+        <p class="section-desc">Cada dia recibimos miles de mensajes visuales. Pero, sabemos realmente como influyen en nuestras emociones y decisiones?</p>
+    </div>
+    <div class="alert">
+        <div class="alert-title">
+            <i class="fas fa-triangle-exclamation"></i>
+            ALERTA DE LA AGENCIA
+        </div>
+        <p>La <strong>Agencia Internacional de Comunicacion Visual</strong> ha detectado que la ciudadania esta perdiendo capacidad critica ante las imagenes. Se necesitan <strong>nuevos agentes visuales</strong> capaces de descifrar el codigo secreto del lenguaje visual.</p>
+    </div>
+    <div class="quote">Las imagenes no solo muestran el mundo. Tambien pueden cambiarlo.</div>
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-icon blue"><i class="fas fa-bullseye"></i></div>
+            <h3>Objetivo de la Mision</h3>
+            <p>Investigar los secretos del lenguaje visual para disenar una <strong>campaña visual profesional</strong> con un mensaje social, educativo o cultural que pueda cambiar el mundo.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon purple"><i class="fas fa-user-secret"></i></div>
+            <h3>Tu Rol</h3>
+            <p>Te convertiras en un <strong>Agente del Mensaje Visual</strong>. Investigaras, analizara y creara para presentar tus descubrimientos ante la Agencia.</p>
+        </div>
+    </div>
+</section>
+
+<section id="tarea" class="fade-in">
+    <div class="section-header">
+        <div class="section-number">02 / Tarea</div>
+        <h2 class="section-title">Tu Mision</h2>
+        <p class="section-desc">Cada equipo de agentes debera investigar, analizar y crear para entregar los siguientes productos finales.</p>
+    </div>
+    <div class="grid-3">
+        <div class="card">
+            <div class="card-icon blue"><i class="fas fa-desktop"></i></div>
+            <h3>Presentacion Digital</h3>
+            <p>Explicacion de los descubrimientos realizados sobre el lenguaje visual. Utiliza <strong>Canva, Genially o Gamma</strong>.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon purple"><i class="fas fa-palette"></i></div>
+            <h3>Campaña Visual</h3>
+            <p>Cartel original con mensaje social, educativo o cultural. Diseno digital profesional.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon orange"><i class="fas fa-microphone"></i></div>
+            <h3>Defensa Oral</h3>
+            <p>Justificacion de las decisiones de diseno tomadas. Exposicion ante la Agencia (clase).</p>
+        </div>
+    </div>
+    <div style="margin-top: 3rem;">
+        <h3 style="margin-bottom: 1.5rem; text-align: center;"><i class="fas fa-lightbulb" style="color: var(--accent3);"></i> Temas Sugeridos para tu Campaña</h3>
+        <div class="grid-4">
+            <div class="badge-item">
+                <span class="badge-emoji">🌍</span>
+                <div class="badge-name">Medio Ambiente</div>
+                <div class="badge-mission">Sostenibilidad</div>
+            </div>
+            <div class="badge-item">
+                <span class="badge-emoji">🧠</span>
+                <div class="badge-name">Salud Mental</div>
+                <div class="badge-mission">Bienestar</div>
+            </div>
+            <div class="badge-item">
+                <span class="badge-emoji">📚</span>
+                <div class="badge-name">Educacion</div>
+                <div class="badge-mission">Igualdad</div>
+            </div>
+            <div class="badge-item">
+                <span class="badge-emoji">🤝</span>
+                <div class="badge-name">Inclusion</div>
+                <div class="badge-mission">Diversidad</div>
+            </div>
+            <div class="badge-item">
+                <span class="badge-emoji">🎭</span>
+                <div class="badge-name">Patrimonio</div>
+                <div class="badge-mission">Cultura</div>
+            </div>
+            <div class="badge-item">
+                <span class="badge-emoji">💡</span>
+                <div class="badge-name">Tu Idea</div>
+                <div class="badge-mission">Creatividad</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="proceso" class="fade-in">
+    <div class="section-header">
+        <div class="section-number">03 / Proceso</div>
+        <h2 class="section-title">Sistema de Misiones</h2>
+        <p class="section-desc">Sigue las misiones en orden. Cada mision desbloquea una insignia digital. Completa todas para obtener el titulo de Maestro del Lenguaje Visual!</p>
+    </div>
+
+    <div class="mission-card">
+        <div class="mission-number">01</div>
+        <div class="mission-badge"><i class="fas fa-magnifying-glass"></i> Investigador Novato</div>
+        <h3>El Codigo Secreto de las Imagenes</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Objetivo:</strong> Descubrir que es el lenguaje visual.</p>
+        <ul>
+            <li>Observa las <strong>5 imagenes impactantes</strong> que proporcionara tu agente instructor.</li>
+            <li>Participa en el <strong>debate inicial</strong>: Que sientes? Que te quiere decir? Como lo consigue?</li>
+            <li>Lee la presentacion de la mision en la pizarra digital.</li>
+        </ul>
+        <div class="mission-deliverable">
+            <strong><i class="fas fa-file-lines"></i> Entregable:</strong> Ficha de observacion inicial con tus primeras impresiones.
+        </div>
+    </div>
+
+    <div class="mission-card">
+        <div class="mission-number">02</div>
+        <div class="mission-badge"><i class="fas fa-handshake"></i> Agente Colaborador</div>
+        <h3>Organizacion de la Agencia</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Objetivo:</strong> Formar equipos y asignar roles.</p>
+        <ul>
+            <li>Forma un <strong>equipo de 3-4 agentes</strong>.</li>
+            <li>Asigna los roles dentro del equipo (ver tabla abajo).</li>
+            <li>Crea un <strong>documento de roles</strong> en Classroom.</li>
+        </ul>
+        <div class="table-container" style="margin: 1.5rem 0;">
+            <table>
+                <thead>
+                    <tr><th>Rol</th><th>Funciones</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><i class="fas fa-glasses" style="color: var(--accent);"></i> <strong>Analista Visual</strong></td>
+                        <td>Investiga y documenta los elementos del lenguaje visual. Lidera el analisis de imagenes.</td>
+                    </tr>
+                    <tr>
+                        <td><i class="fas fa-paint-brush" style="color: var(--accent2);"></i> <strong>Disenador Creativo</strong></td>
+                        <td>Disena la campana visual y coordina la estetica del proyecto.</td>
+                    </tr>
+                    <tr>
+                        <td><i class="fas fa-bullhorn" style="color: var(--accent3);"></i> <strong>Comunicador</strong> (equipos de 4)</td>
+                        <td>Prepara la defensa oral y la presentacion ante la Agencia.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mission-deliverable">
+            <strong><i class="fas fa-file-lines"></i> Entregable:</strong> Documento de roles firmado por todo el equipo.
+        </div>
+    </div>
+
+    <div class="mission-card">
+        <div class="mission-number">03</div>
+        <div class="mission-badge"><i class="fas fa-book-open"></i> Detective Visual</div>
+        <h3>Investigacion Guiada</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Objetivo:</strong> Investigar los elementos del lenguaje visual.</p>
+        <ul>
+            <li>Investiga los <strong>elementos del lenguaje visual</strong> usando los recursos de la seccion Recursos.</li>
+            <li>Completa el <strong>registro de hallazgos</strong> con definicion, ejemplo visual y aplicacion en publicidad.</li>
+            <li>Elabora un <strong>mapa visual</strong> en Canva que relacione todos los elementos.</li>
+        </ul>
+        <div style="background: rgba(56,189,248,0.05); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0;">
+            <h4 style="margin-bottom: 1rem; color: var(--accent);"><i class="fas fa-list-check"></i> Elementos a investigar:</h4>
+            <div class="grid-2" style="gap: 0.5rem;">
+                <div class="checklist">
+                    <li>Punto, linea y forma</li>
+                    <li>Color (teoria y psicologia)</li>
+                    <li>Tipografia</li>
+                </div>
+                <div class="checklist">
+                    <li>Composicion y equilibrio</li>
+                    <li>Textura y volumen</li>
+                    <li>Signos y simbolos</li>
+                </div>
+            </div>
+        </div>
+        <div class="mission-deliverable">
+            <strong><i class="fas fa-file-lines"></i> Entregable:</strong> Formulario de hallazgos + Mapa visual en Canva.
+        </div>
+    </div>
+
+    <div class="mission-card">
+        <div class="mission-number">04</div>
+        <div class="mission-badge"><i class="fas fa-brain"></i> Experto Analista</div>
+        <h3>Laboratorio de Imagenes</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Objetivo:</strong> Analizar imagenes de forma critica.</p>
+        <ul>
+            <li>Accede al <strong>banco de imagenes</strong> proporcionado (carteles historicos, publicidad actual, redes sociales).</li>
+            <li>Analiza <strong>3 imagenes</strong> (una de cada categoria) respondiendo a las preguntas guia.</li>
+            <li>Participa en el <strong>debate guiado</strong> en clase.</li>
+        </ul>
+        <div style="background: rgba(168,85,247,0.05); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0;">
+            <h4 style="margin-bottom: 1rem; color: var(--accent2);"><i class="fas fa-question-circle"></i> Preguntas guia de analisis:</h4>
+            <div class="timeline">
+                <div class="timeline-item">Que mensaje transmite?</div>
+                <div class="timeline-item">Que elementos visuales utiliza para convencer?</div>
+                <div class="timeline-item">A quien va dirigido?</div>
+                <div class="timeline-item">Que emociones genera?</div>
+                <div class="timeline-item">Es etico/manipulador? Por que?</div>
+            </div>
+        </div>
+        <div class="mission-deliverable">
+            <strong><i class="fas fa-file-lines"></i> Entregable:</strong> Presentacion colaborativa con el analisis de las 3 imagenes.
+        </div>
+    </div>
+
+    <div class="mission-card">
+        <div class="mission-number">05</div>
+        <div class="mission-badge"><i class="fas fa-palette"></i> Disenador Estrategico</div>
+        <h3>El Poder del Diseno</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Objetivo:</strong> Planificar la campana visual.</p>
+        <ul>
+            <li>Realiza <strong>3 bocetos</strong> a mano de posibles carteles.</li>
+            <li>Selecciona el <strong>mensaje definitivo</strong> (frase clara y memorable).</li>
+            <li>Decide la <strong>paleta de colores</strong> y <strong>tipografia</strong> justificando tu eleccion.</li>
+            <li>Planifica la <strong>composicion</strong> (regla de los tercios, equilibrio, jerarquia).</li>
+        </ul>
+        <div class="mission-deliverable">
+            <strong><i class="fas fa-file-lines"></i> Entregable:</strong> Bocetos + Documento de justificacion de decisiones de diseno.
+        </div>
+    </div>
+
+    <div class="mission-card">
+        <div class="mission-number">06</div>
+        <div class="mission-badge"><i class="fas fa-rocket"></i> Creador Digital</div>
+        <h3>Produccion de la Campana</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Objetivo:</strong> Crear la campana visual definitiva.</p>
+        <ul>
+            <li>Disena el <strong>cartel definitivo</strong> en Canva aplicando todos los principios visuales.</li>
+            <li>Utiliza imagenes de <strong>Pixabay</strong> o <strong>Unsplash</strong> (libres de derechos).</li>
+            <li>Asegurate de incluir todos los elementos requeridos.</li>
+        </ul>
+        <div style="background: rgba(16,185,129,0.05); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0;">
+            <h4 style="margin-bottom: 1rem; color: var(--success);"><i class="fas fa-check-double"></i> Checklist del Cartel Final:</h4>
+            <div class="checklist">
+                <li>Mensaje claro y visible</li>
+                <li>Uso estrategico del color</li>
+                <li>Tipografia adecuada y legible</li>
+                <li>Composicion equilibrada</li>
+                <li>Llamada a la accion (si aplica)</li>
+            </div>
+        </div>
+        <div class="mission-deliverable">
+            <strong><i class="fas fa-file-lines"></i> Entregable:</strong> Cartel final en formato digital (PNG o PDF de alta calidad).
+        </div>
+    </div>
+
+    <div class="mission-card">
+        <div class="mission-number">07</div>
+        <div class="mission-badge"><i class="fas fa-microphone"></i> Comunicador Visual</div>
+        <h3>Presentacion ante la Agencia</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Objetivo:</strong> Comunicar el proyecto de forma visual y oral.</p>
+        <ul>
+            <li>Prepara una <strong>presentacion digital</strong> que incluya introduccion, proceso, decisiones y conclusiones.</li>
+            <li>Ensaya la <strong>defensa oral</strong> (3-5 minutos por equipo).</li>
+            <li>Presenta ante la clase (la "Agencia").</li>
+        </ul>
+        <div class="mission-deliverable">
+            <strong><i class="fas fa-file-lines"></i> Entregable:</strong> Presentacion digital + Defensa oral en clase.
+        </div>
+    </div>
+
+    <div class="mission-card" style="border: 2px solid rgba(245,158,11,0.3);">
+        <div class="mission-number">08</div>
+        <div class="mission-badge" style="background: rgba(245,158,11,0.2); color: var(--accent3);"><i class="fas fa-trophy"></i> Maestro del Lenguaje Visual</div>
+        <h3>Cierre de la Operacion</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Objetivo:</strong> Reflexionar y evaluar el aprendizaje.</p>
+        <ul>
+            <li>Completa tu <strong>autoevaluacion</strong> individual.</li>
+            <li>Realiza la <strong>coevaluacion</strong> de otro equipo.</li>
+            <li>Participa en el <strong>debate final</strong> sobre el poder de las imagenes.</li>
+        </ul>
+        <div class="mission-deliverable">
+            <strong><i class="fas fa-file-lines"></i> Entregable:</strong> Ficha de autoevaluacion + coevaluacion + reflexion final.
+        </div>
+    </div>
+
+    <div style="margin-top: 4rem;">
+        <h3 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-medal" style="color: var(--accent3);"></i> Sistema de Insignias</h3>
+        <div class="grid-4">
+            <div class="badge-item"><span class="badge-emoji">🔍</span><div class="badge-name">Investigador Novato</div><div class="badge-mission">Mision 1</div></div>
+            <div class="badge-item"><span class="badge-emoji">🤝</span><div class="badge-name">Agente Colaborador</div><div class="badge-mission">Mision 2</div></div>
+            <div class="badge-item"><span class="badge-emoji">📚</span><div class="badge-name">Detective Visual</div><div class="badge-mission">Mision 3</div></div>
+            <div class="badge-item"><span class="badge-emoji">🧠</span><div class="badge-name">Experto Analista</div><div class="badge-mission">Mision 4</div></div>
+            <div class="badge-item"><span class="badge-emoji">🎨</span><div class="badge-name">Disenador Estrategico</div><div class="badge-mission">Mision 5</div></div>
+            <div class="badge-item"><span class="badge-emoji">🚀</span><div class="badge-name">Creador Digital</div><div class="badge-mission">Mision 6</div></div>
+            <div class="badge-item"><span class="badge-emoji">🎤</span><div class="badge-name">Comunicador Visual</div><div class="badge-mission">Mision 7</div></div>
+            <div class="badge-item" style="border: 2px solid rgba(245,158,11,0.3);"><span class="badge-emoji">🏆</span><div class="badge-name">Maestro del Lenguaje Visual</div><div class="badge-mission">Mision 8</div></div>
+        </div>
+    </div>
+</section>
+
+<section id="recursos" class="fade-in">
+    <div class="section-header">
+        <div class="section-number">04 / Recursos</div>
+        <h2 class="section-title">Herramientas de la Agencia</h2>
+        <p class="section-desc">Recursos seleccionados para completar tu mision con exito.</p>
+    </div>
+    <div class="grid-2">
+        <div>
+            <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-book" style="color: var(--accent);"></i> Teoria del Lenguaje Visual</h3>
+            <a href="https://www.colormatters.com" target="_blank" class="resource-link">
+                <i class="fas fa-palette"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Color Matters</div>
+                    <div class="resource-desc">Psicologia del color y su significado</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+            <a href="https://fonts.google.com" target="_blank" class="resource-link">
+                <i class="fas fa-font"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Google Fonts</div>
+                    <div class="resource-desc">Exploracion de tipografias y su uso</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+            <a href="https://www.canva.com/designschool/" target="_blank" class="resource-link">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Canva Design School</div>
+                    <div class="resource-desc">Guias de diseno grafico basico</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+            <a href="https://es.khanacademy.org/humanities/art-history" target="_blank" class="resource-link">
+                <i class="fas fa-landmark"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Khan Academy - Art History</div>
+                    <div class="resource-desc">Recursos educativos sobre arte y diseno</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+        </div>
+        <div>
+            <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-images" style="color: var(--accent2);"></i> Bancos de Imagenes Libres</h3>
+            <a href="https://pixabay.com" target="_blank" class="resource-link">
+                <i class="fas fa-image"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Pixabay</div>
+                    <div class="resource-desc">Fotografias e ilustraciones gratuitas</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+            <a href="https://unsplash.com" target="_blank" class="resource-link">
+                <i class="fas fa-camera"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Unsplash</div>
+                    <div class="resource-desc">Fotografias de alta calidad</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+            <a href="https://pexels.com" target="_blank" class="resource-link">
+                <i class="fas fa-photo-film"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Pexels</div>
+                    <div class="resource-desc">Videos e imagenes libres de derechos</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+        </div>
+    </div>
+    <div style="margin-top: 2rem;">
+        <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-tools" style="color: var(--accent3);"></i> Herramientas de Creacion</h3>
+        <div class="grid-2">
+            <a href="https://www.canva.com" target="_blank" class="resource-link">
+                <i class="fas fa-pen-ruler"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Canva</div>
+                    <div class="resource-desc">Diseno grafico digital profesional</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+            <a href="https://genial.ly" target="_blank" class="resource-link">
+                <i class="fas fa-desktop"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Genially</div>
+                    <div class="resource-desc">Presentaciones interactivas</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+            <a href="https://gamma.app" target="_blank" class="resource-link">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Gamma</div>
+                    <div class="resource-desc">Presentaciones con IA</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+            <a href="https://classroom.google.com" target="_blank" class="resource-link">
+                <i class="fas fa-chalkboard-user"></i>
+                <div class="resource-info">
+                    <div class="resource-title">Google Classroom</div>
+                    <div class="resource-desc">Gestion del proyecto y entregas</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-muted);"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="evaluacion" class="fade-in">
+    <div class="section-header">
+        <div class="section-number">05 / Evaluacion</div>
+        <h2 class="section-title">Evaluacion de la Mision</h2>
+        <p class="section-desc">Instrumentos y rubrica para evaluar tu desempeno como Agente del Mensaje Visual.</p>
+    </div>
+    <div class="grid-2" style="margin-bottom: 3rem;">
+        <div class="card">
+            <div class="card-icon blue"><i class="fas fa-eye"></i></div>
+            <h3>Instrumentos</h3>
+            <ul style="list-style: none; margin-top: 1rem;">
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Observacion directa durante las misiones</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Diario de aprendizaje (entregas parciales)</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Rubrica del proyecto final</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Autoevaluacion individual</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Coevaluacion entre equipos</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon purple"><i class="fas fa-calculator"></i></div>
+            <h3>Calculo de Nota</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">La calificacion final se obtiene mediante la suma ponderada de los criterios dividida entre 4.</p>
+            <div style="background: rgba(56,189,248,0.05); border-radius: 12px; padding: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Analisis Visual</span><span style="color: var(--accent); font-weight: 600;">25%</span></div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Creatividad</span><span style="color: var(--accent); font-weight: 600;">20%</span></div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Mensaje</span><span style="color: var(--accent); font-weight: 600;">25%</span></div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Lenguaje Visual</span><span style="color: var(--accent); font-weight: 600;">20%</span></div>
+                <div style="display: flex; justify-content: space-between;"><span>Presentacion Oral</span><span style="color: var(--accent); font-weight: 600;">10%</span></div>
+            </div>
+        </div>
+    </div>
+
+    <h3 style="margin-bottom: 2rem; text-align: center;"><i class="fas fa-table-list" style="color: var(--accent);"></i> Rubrica de Evaluacion</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Criterio</th>
+                    <th>Excelente (4)</th>
+                    <th>Adecuado (3)</th>
+                    <th>Basico (2)</th>
+                    <th>Insuficiente (1)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Analisis Visual</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">25%</span></td>
+                    <td><div class="rubric-cell rubric-excellent"><div class="rubric-score">4 pts</div>Analisis profundo y critico con argumentos solidos</div></td>
+                    <td><div class="rubric-cell rubric-good"><div class="rubric-score">3 pts</div>Analisis correcto con buenos argumentos</div></td>
+                    <td><div class="rubric-cell rubric-basic"><div class="rubric-score">2 pts</div>Analisis superficial, pocos argumentos</div></td>
+                    <td><div class="rubric-cell rubric-insufficient"><div class="rubric-score">1 pt</div>Analisis confuso o incompleto</div></td>
+                </tr>
+                <tr>
+                    <td><strong>Creatividad</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">20%</span></td>
+                    <td><div class="rubric-cell rubric-excellent"><div class="rubric-score">4 pts</div>Propuesta muy original e innovadora</div></td>
+                    <td><div class="rubric-cell rubric-good"><div class="rubric-score">3 pts</div>Propuesta interesante con elementos creativos</div></td>
+                    <td><div class="rubric-cell rubric-basic"><div class="rubric-score">2 pts</div>Propuesta limitada, poco original</div></td>
+                    <td><div class="rubric-cell rubric-insufficient"><div class="rubric-score">1 pt</div>Propuesta escasa o copiada</div></td>
+                </tr>
+                <tr>
+                    <td><strong>Mensaje</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">25%</span></td>
+                    <td><div class="rubric-cell rubric-excellent"><div class="rubric-score">4 pts</div>Mensaje claro, persuasivo y memorable</div></td>
+                    <td><div class="rubric-cell rubric-good"><div class="rubric-score">3 pts</div>Mensaje comprensible y bien estructurado</div></td>
+                    <td><div class="rubric-cell rubric-basic"><div class="rubric-score">2 pts</div>Mensaje poco claro o confuso</div></td>
+                    <td><div class="rubric-cell rubric-insufficient"><div class="rubric-score">1 pt</div>Mensaje confuso o inexistente</div></td>
+                </tr>
+                <tr>
+                    <td><strong>Lenguaje Visual</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">20%</span></td>
+                    <td><div class="rubric-cell rubric-excellent"><div class="rubric-score">4 pts</div>Uso excelente de color, tipografia y composicion</div></td>
+                    <td><div class="rubric-cell rubric-good"><div class="rubric-score">3 pts</div>Uso adecuado de los elementos visuales</div></td>
+                    <td><div class="rubric-cell rubric-basic"><div class="rubric-score">2 pts</div>Uso basico con errores</div></td>
+                    <td><div class="rubric-cell rubric-insufficient"><div class="rubric-score">1 pt</div>Uso incorrecto o ausente</div></td>
+                </tr>
+                <tr>
+                    <td><strong>Presentacion Oral</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">10%</span></td>
+                    <td><div class="rubric-cell rubric-excellent"><div class="rubric-score">4 pts</div>Exposicion excelente, defensa solida</div></td>
+                    <td><div class="rubric-cell rubric-good"><div class="rubric-score">3 pts</div>Presentacion correcta, buena defensa</div></td>
+                    <td><div class="rubric-cell rubric-basic"><div class="rubric-score">2 pts</div>Presentacion mejorable, defensa debil</div></td>
+                    <td><div class="rubric-cell rubric-insufficient"><div class="rubric-score">1 pt</div>Presentacion deficiente</div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid-2" style="margin-top: 3rem;">
+        <div class="card">
+            <div class="card-icon green"><i class="fas fa-user-check"></i></div>
+            <h3>Autoevaluacion</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Reflexiona sobre tu aprendizaje respondiendo:</p>
+            <div class="form-group">
+                <label>1. Que he aprendido sobre el lenguaje visual?</label>
+                <textarea rows="3" placeholder="Escribe tu respuesta..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>2. Que me ha resultado mas interesante?</label>
+                <textarea rows="3" placeholder="Escribe tu respuesta..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>3. Que dificultades he encontrado?</label>
+                <textarea rows="3" placeholder="Escribe tu respuesta..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>4. Como valoro mi trabajo en el equipo (1-10)?</label>
+                <input type="number" min="1" max="10" placeholder="Puntuacion">
+            </div>
+            <div class="form-group">
+                <label>5. Que mejoraria para futuras campanas?</label>
+                <textarea rows="3" placeholder="Escribe tu respuesta..."></textarea>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icon orange"><i class="fas fa-users"></i></div>
+            <h3>Coevaluacion</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Evalua a otro equipo:</p>
+            <div class="form-group">
+                <label>Equipo evaluado</label>
+                <input type="text" placeholder="Nombre del equipo">
+            </div>
+            <div class="form-group">
+                <label>Claridad del mensaje (1-4)</label>
+                <input type="number" min="1" max="4" placeholder="Puntuacion">
+            </div>
+            <div class="form-group">
+                <label>Creatividad del diseno (1-4)</label>
+                <input type="number" min="1" max="4" placeholder="Puntuacion">
+            </div>
+            <div class="form-group">
+                <label>Uso del lenguaje visual (1-4)</label>
+                <input type="number" min="1" max="4" placeholder="Puntuacion">
+            </div>
+            <div class="form-group">
+                <label>Calidad de la presentacion (1-4)</label>
+                <input type="number" min="1" max="4" placeholder="Puntuacion">
+            </div>
+            <div class="form-group">
+                <label>Aspecto mas destacado</label>
+                <textarea rows="2" placeholder="Escribe tu respuesta..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Sugerencia de mejora</label>
+                <textarea rows="2" placeholder="Escribe tu respuesta..."></textarea>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="conclusion" class="fade-in">
+    <div class="section-header">
+        <div class="section-number">06 / Conclusion</div>
+        <h2 class="section-title">Mision Cumplida</h2>
+        <p class="section-desc">Has llegado al final de tu entrenamiento como Agente del Mensaje Visual.</p>
+    </div>
+    <div class="grid-2" style="margin-bottom: 3rem;">
+        <div class="card">
+            <div class="card-icon blue"><i class="fas fa-check-circle"></i></div>
+            <h3>Lo que has aprendido</h3>
+            <ul style="list-style: none; margin-top: 1rem;">
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Como analizar imagenes de forma critica</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Como funciona el lenguaje visual (color, tipografia, composicion)</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Como buscar y seleccionar informacion fiable en la web</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Como disenar mensajes visuales eficaces</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Como utilizar herramientas digitales de creacion</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Como comunicar ideas mediante presentaciones visuales</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon purple"><i class="fas fa-lightbulb"></i></div>
+            <h3>Competencias del Siglo XXI</h3>
+            <ul style="list-style: none; margin-top: 1rem;">
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-palette" style="color: var(--accent2); margin-right: 0.5rem;"></i> <strong>Creatividad</strong> - Diseno original de la campana visual</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-brain" style="color: var(--accent2); margin-right: 0.5rem;"></i> <strong>Pensamiento Critico</strong> - Analisis critico de imagenes y publicidad</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-comments" style="color: var(--accent2); margin-right: 0.5rem;"></i> <strong>Comunicacion</strong> - Presentacion oral y defensa del proyecto</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-laptop" style="color: var(--accent2); margin-right: 0.5rem;"></i> <strong>Competencia Digital</strong> - Uso de Canva, Genially, bancos de imagenes</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-users" style="color: var(--accent2); margin-right: 0.5rem;"></i> <strong>Trabajo en Equipo</strong> - Roles colaborativos y coevaluacion</li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);"><i class="fas fa-book-reader" style="color: var(--accent2); margin-right: 0.5rem;"></i> <strong>Aprender a Aprender</strong> - Autoevaluacion y metacognicion</li>
+            </ul>
+        </div>
+    </div>
+    <div class="quote">
+        Las imagenes no solo muestran el mundo. Tambien pueden cambiarlo.
+    </div>
+    <div class="alert" style="background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(168,85,247,0.1)); border-color: rgba(56,189,248,0.3);">
+        <div class="alert-title" style="color: var(--accent);">
+            <i class="fas fa-star"></i>
+            MENSAJE FINAL DE LA AGENCIA
+        </div>
+        <p>A partir de ahora, cada vez que veas una publicidad, un cartel o una imagen en redes sociales, preguntate: <strong>Que me quiere decir? Como lo consigue? Me esta manipulando?</strong></p>
+        <p style="margin-top: 1rem;">Eres ahora un <strong>Maestro del Lenguaje Visual</strong>. Usa este poder con responsabilidad.</p>
+    </div>
+    <div style="text-align: center; margin-top: 3rem;">
+        <h3 style="margin-bottom: 2rem;"><i class="fas fa-award" style="color: var(--accent3);"></i> Estas preparado para convertirte en un autentico Agente del Mensaje Visual?</h3>
+        <a href="#introduccion" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+            <i class="fas fa-redo"></i>
+            REINICIAR MISION
+        </a>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">
+        <i class="fas fa-eye"></i>
+        AGENTES DEL MENSAJE VISUAL
+    </div>
+    <p>WebQuest - Educacion Plastica, Visual y Audiovisual | 2 ESO</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">Metodologia: ABP + WebQuest + Gamificacion | 8 Sesiones | 8 Insignias</p>
+    <div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem;">
+        <span style="color: var(--text-muted); font-size: 0.8rem;"><i class="fas fa-shield-halved" style="color: var(--accent);"></i> Agencia Internacional de Comunicacion Visual</span>
+    </div>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', function() {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+});
+
+// Active nav link
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', function() {
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop - 200) {
+            current = section.getAttribute('id');
+        }
+    });
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+        }
+    });
+});
+
+// Fade in animation
+const fadeElements = document.querySelectorAll('.fade-in');
+const fadeObserver = new IntersectionObserver((
